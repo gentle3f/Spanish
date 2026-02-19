@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spanish Lyrics to Pronunciation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .input-section {
+            margin-bottom: 30px;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .lyrics-section {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        .lyrics-section.active {
+            display: block;
+        }
+        
+        .lyric-line {
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .spanish-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .pronunciation {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+            font-style: italic;
+            line-height: 1.6;
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+        }
+        
+        .speed-buttons {
+            display: inline-flex;
+            gap: 6px;
+        }
+        
+        .play-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .play-btn:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+        
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .speed-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .speed-btn:hover {
+            background: #0b7dda;
+            transform: scale(1.05);
+        }
+        
+        .speed-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .speaker-icon {
+            font-size: 16px;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #1976d2;
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: #999;
+            padding: 40px 20px;
+        }
+        
+        .empty-state p {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 Spanish Lyrics to Pronunciation</h1>
+        <p class="subtitle">Paste your Spanish lyrics, get English pronunciation + audio</p>
+        
+        <div class="info-box">
+            💡 <strong>How it works:</strong> Paste Spanish lyrics below. Click "Convert" to get English pronunciation spelling. Click 🔊 to hear the Spanish pronunciation.
+        </div>
+        
+        <div class="input-section">
+            <textarea id="lyricsInput" placeholder="Paste your Spanish lyrics here...&#10;&#10;Example:&#10;Me gusta que me llame señorita&#10;Tú sabes que mi cuerpo necesita"></textarea>
+            <div class="button-group">
+                <button class="btn-primary" onclick="convertLyrics()">✨ Convert to Pronunciation</button>
+                <button class="btn-secondary" onclick="clearAll()">🗑️ Clear</button>
+            </div>
+        </div>
+        
+        <div id="lyricsSection" class="lyrics-section">
+            <h2 style="margin-bottom: 20px; color: #333;">📝 Your Lyrics:</h2>
+            <div id="lyricsOutput"></div>
+        </div>
+        
+        <div id="emptyState" class="empty-state">
+            <p>👉 Paste lyrics and click "Convert" to get started!</p>
+        </div>
+    </div>
+
+    <script>
+        // Spanish to English Pronunciation Mapping
+        const spanishPronunciation = {
+            'a': 'ah',
+            'e': 'eh',
+            'i': 'ee',
+            'o': 'oh',
+            'u': 'oo',
+            'á': 'ah',
+            'é': 'eh',
+            'í': 'ee',
+            'ó': 'oh',
+            'ú': 'oo',
+            'll': 'yeh',
+            'ñ': 'n-yuh',
+            'z': 'th',
+            'c': 'k',
+            'j': 'hh',
+            'g': 'g',
+            'rr': 'rrr',
+            'r': 'r',
+            'x': 'hs',
+            'v': 'buh',
+            'h': '',
+            'b': 'buh',
+            'p': 'puh',
+            't': 'tuh',
+            'd': 'duh',
+            'k': 'kuh',
+            'f': 'fuh',
+            'l': 'luh',
+            'm': 'muh',
+            'n': 'nuh',
+            's': 'suh',
+            'y': 'yuh',
+            'w': 'wuh',
+            'q': 'kuh'
+        };
+
+        function spanishToPronunciation(word) {
+            word = word.toLowerCase().trim();
+            let result = '';
+            let i = 0;
+
+            while (i < word.length) {
+                let found = false;
+
+                // Try two-letter combinations first
+                if (i < word.length - 1) {
+                    const twoLetter = word.substr(i, 2);
+                    if (spanishPronunciation.hasOwnProperty(twoLetter)) {
+                        result += spanishPronunciation[twoLetter] + '-';
+                        i += 2;
+                        found = true;
+                    }
+                }
+
+                // If no two-letter match, try single letter
+                if (!found) {
+                    const char = word[i];
+                    if (spanishPronunciation.hasOwnProperty(char)) {
+                        const pron = spanishPronunciation[char];
+                        if (pron) result += pron + '-';
+                        i++;
+                    } else if (/[a-z]/.test(char)) {
+                        result += char + '-';
+                        i++;
+                    } else {
+                        i++;
+                    }
+                }
+            }
+
+            return result.replace(/-+$/, '').replace(/-+/g, '-');
+        }
+
+        function convertLyrics() {
+            const input = document.getElementById('lyricsInput').value.trim();
+            
+            if (!input) {
+                alert('Please paste some lyrics first!');
+                return;
+            }
+
+            const lines = input.split('\n').filter(line => line.trim());
+            const output = document.getElementById('lyricsOutput');
+            output.innerHTML = '';
+
+            lines.forEach((line, index) => {
+                if (line.trim()) {
+                    const words = line.split(/\s+/);
+                    const pronunciations = words.map(word => {
+                        // Handle punctuation
+                        const punct = word.match(/[^\w-áéíóúñ]+$/);
+                        const cleanWord = punct ? word.slice(0, -punct[0].length) : word;
+                        const pron = spanishToPronunciation(cleanWord);
+                        const suffix = punct ? punct[0] : '';
+                        return pron + suffix;
+                    });
+
+                    const pronunciationLine = pronunciations.join(' ');
+
+                    const lineDiv = document.createElement('div');
+                    lineDiv.className = 'lyric-line';
+                    lineDiv.innerHTML = `
+                        <div class="spanish-text">${line}</div>
+                        <div class="pronunciation">"${pronunciationLine}"</div>
+                        <div class="speed-buttons">
+                            <button class="play-btn" onclick="speakSpanish('${line.replace(/'/g, "\\'")}', 0.5)">
+                                <span class="speaker-icon">🔊</span> 0.5x
+                            </button>
+                            <button class="play-btn" onclick="speakSpanish('${line.replace(/'/g, "\\'")}', 1)">
+                                <span class="speaker-icon">🔊</span> Normal
+                            </button>
+                        </div>
+                    `;
+                    output.appendChild(lineDiv);
+                }
+            });
+
+            document.getElementById('lyricsSection').classList.add('active');
+            document.getElementById('emptyState').style.display = 'none';
+        }
+
+        function speakSpanish(text, speed = 1) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'es-MX'; // Spanish (Mexico) - good for natural pronunciation
+            utterance.rate = speed; // Speed control: 0.5 = half speed, 1 = normal
+            utterance.pitch = 1.0;
+            
+            window.speechSynthesis.cancel(); // Stop any previous speech
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function clearAll() {
+            document.getElementById('lyricsInput').value = '';
+            document.getElementById('lyricsOutput').innerHTML = '';
+            document.getElementById('lyricsSection').classList.remove('active');
+            document.getElementById('emptyState').style.display = 'block';
+            window.speechSynthesis.cancel();
+        }
+
+        // Allow Enter to submit
+        document.getElementById('lyricsInput').addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                convertLyrics();
+            }
+        });
+    </script>
+</body>
+</html>
